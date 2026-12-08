@@ -1,0 +1,66 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+build/
+dist/
+wheels/
+*.egg-info/
+*.egg
+MANIFEST
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.mini-di/
+
+# uv
+# uv.lock — коммитим (это lock-файл приложения/библиотеки-примера),
+# но кэш uv игнорируем
+.uv/
+uv-cache/
+
+# pytest / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.tox/
+.nox/
+
+# ruff
+.ruff_cache/
+
+# pyrefly / mypy / pyright
+.pyrefly_cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyright/
+
+# Jupyter / IPython
+.ipynb_checkpoints/
+profile_default/
+
+# Editors / IDEs
+.idea/
+.vscode/
+.zed/
+tmp/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Local env files
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log

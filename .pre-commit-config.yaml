@@ -1,0 +1,38 @@
+repos:
+    # --- Локальные хуки (используют окружение uv) ---
+    - repo: local
+      hooks:
+          # Ruff: проверка и автоисправление
+          - id: ruff-check
+            name: ruff check
+            entry: uv run ruff check --fix
+            language: system
+            types_or: [python, pyi]
+            # Если ruff что-то исправит, pre-commit попросит добавить изменения снова
+            require_serial: true
+
+          # Ruff: проверка форматирования (не меняет файлы, только сообщает)
+          - id: ruff-format
+            name: ruff format
+            entry: uv run ruff format --check
+            language: system
+            types_or: [python, pyi]
+            require_serial: true
+
+          # Pyrefly: проверка типов
+          - id: pyrefly-check
+            name: pyrefly (type checking)
+            entry: uv run pyrefly check
+            language: system
+            # Pyrefly проверяет проект целиком, поэтому имена файлов не нужны
+            pass_filenames: false
+            # Можно ограничить файлами Python, если не нужен полный прогон
+            # types_or: [python]
+
+          # Pytest: тесты только перед push
+          - id: pytest
+            name: pytest
+            entry: uv run pytest
+            language: system
+            pass_filenames: false
+            stages: [pre-push] # <-- Важно: только перед push
